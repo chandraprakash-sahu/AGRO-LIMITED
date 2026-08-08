@@ -1,0 +1,53 @@
+/* ===========================================================
+   scroll-animate.css
+   3D scroll-reveal effect used across the site.
+   Include AFTER assets/css/style.css.
+
+   Any element with the class "reveal-3d" starts tilted/faded
+   below its final position, then animates up into place the
+   first time it scrolls into view (see scroll-animate.js).
+   =========================================================== */
+
+.reveal-3d {
+    opacity: 0;
+    transform: perspective(1000px) translateY(60px) rotateX(12deg) scale(0.96);
+    transform-origin: bottom center;
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-3d.is-visible {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+}
+
+/* Stagger children of a group so cards/grids animate in one after another
+   instead of all popping in at once. Applied automatically by the JS. */
+.reveal-3d[data-reveal-delay="1"] { transition-delay: 0.06s; }
+.reveal-3d[data-reveal-delay="2"] { transition-delay: 0.12s; }
+.reveal-3d[data-reveal-delay="3"] { transition-delay: 0.18s; }
+.reveal-3d[data-reveal-delay="4"] { transition-delay: 0.24s; }
+.reveal-3d[data-reveal-delay="5"] { transition-delay: 0.30s; }
+.reveal-3d[data-reveal-delay="6"] { transition-delay: 0.36s; }
+
+/* A gentler variant for large text blocks, where a big rotation looks odd */
+.reveal-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal-fade.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Respect users who've asked for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-3d,
+    .reveal-fade {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
